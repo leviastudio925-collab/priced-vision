@@ -1,0 +1,54 @@
+PRICED VISION ｜ Your world. Your price. ｜ 离线版与项目源码
+
+解压后用支持 WebGL 2 的 Chrome 或 Edge 双击打开 Nightshift.html。这个文件可以单独复制，运行时无需联网或安装 Python。
+
+进入街区
+黄紫色加载页按资源读取、贴图解码、14 个城市分块和首帧渲染分段显示进度。加载完成后会短暂显示操作说明。点击 Skip 或按 Enter 可跳过说明，也可以直接按移动键进入街道。
+
+City pass 演示
+Plus 和 Pro 每次打开页面各可免费试用一次。选中档位后点击 Try Plus free for 10s 或 Try Pro free for 10s。加载和过渡完成才开始计时。试用期间，倒计时临时替代顶部菜单，按 H 仍会显示剩余时间。切换到其他标签页不会暂停已开始的试用。切换档位会提前结束本次试用。
+倒计时显示六位小数，最后 3 秒加强提示。实际精度受浏览器时钟与画面刷新率限制。到时自动返回试用前的档位并打开方案页，不会自动解锁或付费。
+每次打开或刷新页面都从 Free 开始。点击带锁的档位，按 2 或 3，或使用车站和唱片店里的切档按钮，即可查看对应月费和场景预览。选择方案后点击 Unlock 进入该档位，按 Esc、点击右上角关闭按钮或 Stay on 可保留当前档位。
+Plus 演示月费为 4.99 美元。Pro 演示月费为 9.99 美元，包含 Plus。解锁状态只在当前页面生效。刷新会重置档位权限，唱片领取进度仍单独保存。
+这是本地交互演示，没有接入支付服务，不收集付款资料，不会扣款或自动续费。全部场景资源都在离线文件内。
+
+Explore ｜ 使用 WASD、方向键或左侧屏幕按键移动，按住鼠标拖动转向。空格跳跃，Shift 加速，F 切换第一人称与观察视角。点击弹窗的 × 或按 X 关闭。
+Works ｜ 浏览街上 10 张广告原画。使用左右键、滚轮、滑动或底部编号切换。按 Esc 返回街道。
+About ｜ 查看街区设定、取货提示、快捷键和当前取货进度。
+点击右下角的频谱按钮或按 M 播放和关闭音乐。按 H 隐藏或恢复界面，隐藏时也可按 Esc 或在触屏上双击恢复。隐藏时暂停屏幕弹窗，场景内的广告保留。
+在打开地址的末尾加入 ?ui=0 可隐藏界面启动。页面接口为 window.habitat.setUIVisible(false / true)、toggleUI() 和 isUIVisible()。
+
+三个档位共享同一条街道和取货进度
+1  Free    低清夜景，带有楼面故障、空间广告和屏幕弹窗。
+2  Plus    高清暮色，保留 5 处固定广告、6 处外墙虚影和 5 处路面投影。唱片店右侧的街角增设了 NIGHT DRIVE 灯箱和长椅。局部广告带有错位与重影，街景保持清晰，没有弹窗。
+3  Pro     日间街景，使用最高精度的现有模型、自然光、树影和停靠车辆，关闭数字广告。
+
+切档时，当前街景会保留到新场景加载完成。普通与 Plus 之间用蓝色扫描波过渡，Plus 与 Pro 之间切换天光和路面反光。普通与 Pro 可以直接切换。开启系统的减少动态效果选项后，过渡会简化为短暂淡化。
+
+在车站查看取货单，找到 Nightshift Records 的双笑脸唱片。走近后点击或对准唱片按 E 领取，回到车站点击取货单即可重新开始。
+
+编辑和重建
+使用 Python 3.9 或以上版本，在解压目录运行 python source/build.py。无需安装第三方包。脚本会重新生成并覆盖同级的 Nightshift.html，请将修改保存在 source 下。源码模板需要经过构建后运行。
+构建时需要保留 preview/Plus.png 和 preview/Pro.png 两张方案预览图。
+
+source/main.js                  场景、相机、模式、灯光及建筑闪烁
+source/street.js                街道、店铺、广告牌与交互
+source/district.js              Plus 和 Pro 的建筑材质、天空、街道、树木、车辆及阴影
+source/walk.js                  第一人称行走和触控
+source/projection.js            楼面投影及材质
+source/plus-ads.js              Plus 街区的墙面广告、路面投影和局部故障动画
+source/display.js               反光、辉光及屏幕故障效果
+source/tier-interface.js        模式切换、广告节奏与随机尺寸
+source/hud.html、hud.css、hud.js  英文导航、档位控件、海报浏览、音频及界面显隐
+source/entry.html、entry.css、entry.js  加载进度、引导和黄紫主题色
+source/access.html、access.css、access.js  演示月费、方案对比、当前页面的解锁权限
+source/tier-transition.js       切档时的扫描波、昼夜渐变和视角对齐
+source/project-signs.js         屏幕弹窗避让招牌
+source/interface.css            界面样式
+source/index.template.html      页面模板与资源加载入口
+source/modules.json             需要打包的模块清单
+source/assets                   网页实际使用的 GLB 模型和贴图
+source/popups                   12 张弹窗 PNG 及关闭按钮坐标
+source/vendor                   Three.js、加载器及解码器
+
+内部模式标识沿用原网页，free 对应 Free（普通），pro 对应 Plus，ultra 对应 Pro。

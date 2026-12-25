@@ -1,0 +1,22 @@
+[
+  "vendor/build/three.core.js",
+  "vendor/build/three.module.js",
+  "vendor/controls/OrbitControls.js",
+  "vendor/libs/meshopt_decoder.module.js",
+  "vendor/loaders/GLTFLoader.js",
+  "vendor/objects/Reflector.js",
+  "vendor/utils/BufferGeometryUtils.js",
+  "vendor/utils/SkeletonUtils.js",
+  "walk.js",
+  "projection.js",
+  "spatial-ads.js",
+  "plus-ads.js",
+  "street.js",
+  "district.js",
+  "display.js",
+  "tier-interface.js",
+  "hud.js",
+  "access.js",
+  "tier-transition.js",
+  "project-signs.js"
+]

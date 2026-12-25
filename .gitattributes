@@ -1,0 +1,6 @@
+# The builder embeds local source bytes verbatim. Preserve line endings on checkout.
+source/** -text
+*.glb binary
+*.png binary
+*.jpg binary
+source/vendor/** linguist-vendored

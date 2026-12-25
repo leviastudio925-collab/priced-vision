@@ -1,0 +1,80 @@
+<div id="hud" data-page="explore" inert>
+  <header id="identity">
+    <h1 class="project-logo" aria-label="Priced Vision. Your world. Your price."><span>Your world. Your price.</span></h1>
+    <div>07 Old Street<br>Old Town</div>
+    <div id="order-status" role="status">Pickup on hold</div>
+  </header>
+  <nav id="topmenu" aria-label="Main">
+    <button data-page="explore" aria-current="page">Explore</button>
+    <button data-page="works">Works</button>
+    <button data-page="about">About</button>
+  </nav>
+  <div id="telemetry">Offline &nbsp; WebGL 2</div>
+  <div id="walk-controls">
+    <div class="hint-row">
+      <div id="direction-pad">
+        <button data-key="ArrowUp" aria-label="Move forward" title="W / Up"></button>
+        <button data-key="ArrowLeft" aria-label="Move left" title="A / Left"></button>
+        <button data-key="ArrowDown" aria-label="Move backward" title="S / Down"></button>
+        <button data-key="ArrowRight" aria-label="Move right" title="D / Right"></button>
+      </div>
+      <span>Control</span>
+    </div>
+    <div class="hint-row"><button data-key="Space" aria-label="Jump">Space</button><span>Jump</span></div>
+  </div>
+  <button id="resume-walk" hidden>Return to walk &nbsp; [F]</button>
+  <div class="hud-foot" id="city-tools">
+    <nav id="city-modes" aria-label="City quality">
+      <button data-city-tier="free" aria-keyshortcuts="1" aria-pressed="true">Free</button>
+      <button data-city-tier="pro" aria-keyshortcuts="2" aria-pressed="false">Plus</button>
+      <button data-city-tier="ultra" aria-keyshortcuts="3" aria-pressed="false">Pro</button>
+    </nav>
+    <button id="hide-ui" aria-keyshortcuts="H" title="Press H or double-tap to restore">Hide UI [H]</button>
+  </div>
+  <section id="works" aria-label="Street poster gallery" hidden>
+    <div id="stage">
+      <div id="projector">
+        <canvas id="slide" role="img"></canvas>
+        <canvas id="echo" aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <div class="hud-foot" id="paging">
+      <button id="prev" aria-label="Previous work" aria-keyshortcuts="ArrowLeft"></button>
+      <button id="next" aria-label="Next work" aria-keyshortcuts="ArrowRight"></button>
+      <span>Prev. / Next</span>
+    </div>
+    <nav id="works-index" aria-label="Choose a poster"></nav>
+    <div id="slide-name" class="sr-only" role="status"></div>
+  </section>
+  <section id="about" aria-label="About Priced Vision" hidden tabindex="0">
+    <h2>OLD TOWN</h2>
+    <div class="about-copy">
+      <div>
+        <h3>Nightshift Records</h3>
+        <p>At bus stop 04, a pickup slip has your name on it. Your record is waiting at 07 Old Street. Look for two smiling faces in the shop window.</p>
+        <p id="mission">Get close to the sleeve and click it, or aim at it and press E. The record starts playing as soon as you pick it up.</p>
+      </div>
+      <div>
+        <h3>Three views of one street</h3>
+        <p>In Free, digital ads crowd the night sky. Plus brings the street into focus at dusk, with a few neon traces on the walls. In Pro, daylight takes over and the ads disappear.</p>
+        <p>Press 1, 2 or 3 to choose a view. Try Plus and Pro for 10 seconds each, or unlock a pass. Your position and your record stay with you.</p>
+      </div>
+      <div id="controls-copy">
+        <h3>Controls</h3>
+        <dl>
+          <dt>WASD / Arrows</dt><dd>Walk</dd><dt>Drag</dt><dd>Look around</dd>
+          <dt>Shift / Space</dt><dd>Run / Jump</dd><dt>E</dt><dd>Interact</dd>
+          <dt>F</dt><dd>Change camera</dd><dt>X</dt><dd>Close an ad</dd>
+          <dt>H</dt><dd>Toggle UI</dd><dt>Esc</dt><dd>Back</dd>
+        </dl>
+        <p class="touch-note">Drag on the left to move and on the right to look around. Double-tap to restore the UI.</p>
+      </div>
+    </div>
+    <div class="about-links"><button data-page="explore">[Back to street]</button><button data-page="works">[View works]</button></div>
+  </section>
+  <button id="sound" aria-label="Play music" aria-pressed="false" aria-keyshortcuts="M" title="Music [M]"><canvas width="40" height="36"></canvas></button>
+  <div id="now-playing" role="status" hidden>
+    <div><strong>Now playing</strong> <span>FM 07</span><p>Nightshift Records<br>After Hours / Side A</p></div>
+  </div>
+  <div id="scan" aria-hidden="true"></div>
+</div>

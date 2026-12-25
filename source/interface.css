@@ -1,0 +1,56 @@
+#street-ads {
+  position: fixed;
+  z-index: 3; inset: var(--ad-top, 96px) 9px 70px; overflow: hidden;
+  pointer-events: none; container-type: size;
+}
+#street-ads[hidden] { display: none; }
+.street-ad {
+  --ad-height: calc(var(--ad-width) / var(--ratio));
+  position: absolute;
+  left: calc(6px + var(--x) * (100cqw - var(--ad-width) - 12px));
+  top: calc(6px + var(--y) * max(0px, 100cqh - var(--ad-height) - 12px));
+  width: var(--ad-width); height: var(--ad-height);
+  animation: street-drift 2.45s steps(1,end) infinite;
+  animation-delay: var(--phase);
+  user-select: none;
+}
+.street-ad img { display: block; width: 100%; height: 100%; }
+.street-ad.blue-print {
+  isolation: isolate;
+  background: #1723ba;
+  outline: 1px solid #e0e3fd;
+  box-shadow: 0 0 0 3px #1723ba, 2px 5px 14px #060c4966;
+  rotate: -1.2deg;
+}
+.blue-print img {
+  filter: grayscale(1) contrast(1.27) invert(1);
+  mix-blend-mode: screen;
+  opacity: .94;
+}
+.blue-print::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, #f4f3ff29 .65px, transparent .95px) 0 0 / 3px 3px;
+}
+.street-ad button {
+  position: absolute; transform: translate(-50%, -50%);
+  width: 28px; height: 28px; padding: 0; background: transparent; border: 0;
+  pointer-events: auto; touch-action: manipulation; cursor: pointer;
+}
+.street-ad button:hover { outline: 1px solid #fff; outline-offset: -5px; }
+.street-ad:focus-within, .street-ad:has(button:hover) { z-index: 2; animation-play-state: paused; }
+@keyframes street-drift {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(var(--drift), -2px); }
+  67% { transform: translate(2px, 2px); }
+  78% { transform: translate(-3px, 0); }
+}
+.street-ad[hidden] { display: none; }
+html[data-city-pending] #street-ads { opacity: 0; }
+html[data-city-pending] .street-ad button { pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  #street-ads { transition: opacity .19s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) { .street-ad { animation: none; } }

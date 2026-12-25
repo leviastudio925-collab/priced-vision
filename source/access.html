@@ -1,0 +1,40 @@
+<dialog id="passes" aria-labelledby="pass-heading" aria-describedby="pass-notice">
+  <div class="pass-sheet">
+    <div class="pass-photo" aria-hidden="true">
+      <img id="pass-image" alt="">
+      <div class="project-logo"><span>Your world. Your price.</span></div>
+      <div class="pass-edition"><span id="pass-caption"></span><b id="pass-name"></b></div>
+    </div>
+    <div class="pass-body">
+      <header>
+        <span>Priced Vision &nbsp; / &nbsp; Old Town</span>
+        <button id="pass-close" aria-label="Close plans" title="Close (Esc)"></button>
+      </header>
+      <h2 id="pass-heading">City pass</h2>
+      <div class="pass-lead" id="pass-lead">Choose how you see Old Town.</div>
+      <fieldset>
+        <legend>Monthly access</legend>
+        <label>
+          <input type="radio" name="pass" value="pro">
+          <span><b>Plus</b><small>HD at dusk. Fewer ads, no pop-ups.</small></span>
+          <span class="pass-rate"><b>$4.99</b><small>/ month</small></span>
+        </label>
+        <label>
+          <input type="radio" name="pass" value="ultra">
+          <span><b>Pro</b><small>Ad-free daylight in full detail. Includes Plus.</small></span>
+          <span class="pass-rate"><b>$9.99</b><small>/ month</small></span>
+        </label>
+      </fieldset>
+      <p id="pass-notice">One trial per plan. Reload to reset. Demo only, no charges.</p>
+      <button id="pass-trial" aria-describedby="pass-notice"></button>
+      <button id="pass-confirm" aria-describedby="pass-notice"></button>
+      <button id="pass-cancel">Stay on Free</button>
+    </div>
+  </div>
+</dialog>
+<div id="trial" hidden>
+  <div class="trial-caption"><b id="trial-label"></b><span>Time left</span></div>
+  <div role="timer" aria-labelledby="trial-label" class="trial-clock"><b id="trial-seconds">10</b><span>.<span id="trial-fraction">000000</span></span><small>s</small></div>
+  <div class="trial-track"><div id="trial-progress"></div></div>
+</div>
+<div id="access-note" hidden role="status"></div>
